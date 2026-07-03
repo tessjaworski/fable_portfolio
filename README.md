@@ -1,6 +1,6 @@
 # tessjaworski — portfolio
 
-One-page portfolio built with Astro 7 + Tailwind v4. Static output, ~7 KB of gzipped HTML+JS, no framework runtime.
+One-page portfolio built with Astro 7 + Tailwind v4. Static output, ~15 KB of gzipped HTML+JS, no framework runtime.
 
 ## Editing content
 
@@ -12,7 +12,7 @@ All copy lives in `src/data/` — components never hardcode content:
 - `skills.ts` — the chip vocabulary; add new skill ids here first
 - `education.ts`
 
-Design tokens (colors, fonts, dark mode) are in `src/styles/global.css`.
+Design tokens (Sunset Heat palette, Space Grotesk / JetBrains Mono, dark-only) are in `src/styles/global.css`.
 
 ## Commands
 

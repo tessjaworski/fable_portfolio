@@ -10,9 +10,9 @@ const links = [
 ];
 ---
 
-<nav class="sticky top-0 z-40 h-12 border-b border-line bg-paper/80 backdrop-blur">
+<nav class="nav-glass sticky top-0 z-40 h-12 border-b border-transparent">
   <div class="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
-    <a href="#top" class="font-display font-semibold text-ink">
+    <a href="#top" class="font-display font-bold text-ink">
       {site.name}
     </a>
 
@@ -23,7 +23,7 @@ const links = [
             href={link.href}
             data-nav-link
             data-target={link.href.slice(1)}
-            class="font-mono text-xs tracking-wide text-ink-muted transition-colors hover:text-accent-ink"
+            class="nav-link relative font-mono text-xs tracking-wide text-ink-muted transition-colors hover:text-accent-ink"
           >
             {link.label}
           </a>
@@ -33,7 +33,8 @@ const links = [
 
     <a
       href={site.resumeHref}
-      class="rounded-sm bg-accent px-3 py-1.5 font-mono text-xs text-white transition-opacity hover:opacity-90"
+      data-magnetic
+      class="btn-sunset rounded-full px-4 py-1.5 font-mono text-xs"
     >
       Resume
     </a>
@@ -69,3 +70,43 @@ const links = [
 
   sections.forEach((section) => observer.observe(section));
 </script>
+
+<style>
+  /* Transparent at the top of the page; once html.scrolled is set (see
+     motion.ts), the bar becomes a glass strip. Default state below,
+     scrolled override via :global so it can react to the html class. */
+  .nav-glass {
+    background-color: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      backdrop-filter 300ms ease;
+  }
+
+  :global(html.scrolled) .nav-glass {
+    background-color: color-mix(in srgb, var(--paper) 80%, transparent);
+    border-color: var(--line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  /* Active-section underline, driven purely by aria-current (toggled above). */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    background: var(--gradient-sunset);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 250ms ease;
+  }
+
+  .nav-link[aria-current="true"]::after {
+    transform: scaleX(1);
+  }
+</style>

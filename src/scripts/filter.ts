@@ -6,11 +6,16 @@
  * rest dim. Single-select — clicking the pinned chip again, or Escape,
  * clears it. On hover-capable devices, hovering a chip previews the same
  * highlight without disturbing the pinned selection.
+ *
+ * The Skills section sits below the cards it cross-highlights, so the
+ * highlight itself is invisible until you scroll up — filter-preview names
+ * the matches right next to the chip instead of relying on that highlight.
  */
 
 const chips = document.querySelectorAll<HTMLButtonElement>(".skill-chip");
 const cards = document.querySelectorAll<HTMLElement>("[data-filterable]");
 const status = document.getElementById("filter-status");
+const preview = document.getElementById("filter-preview");
 
 const hoverCapable = window.matchMedia("(hover: hover)").matches;
 
@@ -20,23 +25,35 @@ function skillsOf(card: HTMLElement): string[] {
   return (card.dataset.skills ?? "").split(" ").filter(Boolean);
 }
 
+function nameOf(card: HTMLElement): string {
+  return card.querySelector("h3")?.textContent?.trim() ?? "";
+}
+
+function matchesFor(id: string): HTMLElement[] {
+  return Array.from(cards).filter((c) => skillsOf(c).includes(id));
+}
+
 function highlight(id: string | null) {
   if (!id) {
     cards.forEach((c) => c.classList.remove("filter-hit", "filter-miss"));
+    if (preview) preview.textContent = "";
     return;
   }
 
-  const matchCount = Array.from(cards).filter((c) => skillsOf(c).includes(id)).length;
-  if (matchCount === 0) {
+  const matches = matchesFor(id);
+  if (matches.length === 0) {
     cards.forEach((c) => c.classList.remove("filter-hit", "filter-miss"));
+    if (preview) preview.textContent = "Not used here yet — ask me about it.";
     return;
   }
 
   cards.forEach((c) => {
-    const hit = skillsOf(c).includes(id);
+    const hit = matches.includes(c);
     c.classList.toggle("filter-hit", hit);
     c.classList.toggle("filter-miss", !hit);
   });
+
+  if (preview) preview.textContent = `→ ${matches.map(nameOf).join(" · ")}`;
 }
 
 function announce(id: string | null, label: string) {

@@ -101,10 +101,10 @@
   /* Gradient headline text. Fallback color first, then clipped gradient. */
   .text-sunset {
     color: var(--sunset-2);
-    background: var(--gradient-sunset);
+    /* background: var(--gradient-sunset);
     -webkit-background-clip: text;
     background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-text-fill-color: transparent; */
   }
 
   /* Frosted glass panel */

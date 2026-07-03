@@ -14,9 +14,14 @@ import { projects } from "../data/projects";
 
       <div class="grid gap-6 md:grid-cols-2">
         {
-          projects.map((p) => (
+          projects.map((p, i) => (
             <article
-              class="glass-card glass rounded-2xl p-8 transition-colors duration-200 hover:border-white/20"
+              class:list={[
+                "glass-card glass rounded-2xl p-8 transition-colors duration-200 hover:border-white/20",
+                i === projects.length - 1 &&
+                  projects.length % 2 !== 0 &&
+                  "md:col-span-2 md:mx-auto md:w-[calc(50%-0.75rem)]",
+              ]}
               data-skills={p.skills.join(" ")}
               data-filterable
               data-tilt
@@ -47,7 +52,17 @@ import { projects } from "../data/projects";
                   ))}
                 </div>
 
-                <div class="mt-6">
+                <div class="mt-6 flex flex-col items-start gap-2">
+                  {p.demo && (
+                    <a
+                      href={p.demo}
+                      target="_blank"
+                      rel="noopener"
+                      class="link-slide font-mono text-xs text-accent-ink"
+                    >
+                      view live demo ↗
+                    </a>
+                  )}
                   {p.repo ? (
                     <a
                       href={p.repo}
@@ -58,7 +73,7 @@ import { projects } from "../data/projects";
                       view on GitHub ↗
                     </a>
                   ) : (
-                    <span class="font-mono text-xs text-ink-muted">github — coming soon</span>
+                    <span class="font-mono text-xs text-ink-muted">{p.note ?? "github — coming soon"}</span>
                   )}
                 </div>
               </div>

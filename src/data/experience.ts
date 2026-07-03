@@ -28,15 +28,16 @@ export const experience: Experience[] = [
   {
     id: "citi",
     company: "Citi",
-    role: "Software Development Intern",
+    role: "Software Engineer Intern",
+    team: "Markets Technology",
     location: "Tampa, FL",
     start: "Jun 2026",
     end: "Present",
-    summary: "Summer software development internship on Citi’s technology team.",
+    summary: "Observability within Prime Analytics Markets Technology",
     bullets: [
-      "Internship in progress — results to come. Ask me about it in a few weeks.",
+      "In progress.",
     ],
-    skills: [],
+    skills: ["python", "airflow", "git", "grafana", "sql"],
   },
   {
     id: "dream-team",
@@ -49,7 +50,7 @@ export const experience: Experience[] = [
     summary:
       "Real-time blood-pressure prediction from wearable biosignals — no cuff required.",
     bullets: [
-      "Build PyTorch models that estimate continuous blood pressure from wearable biosignal streams.",
+      "Built PyTorch models that estimate continuous blood pressure from wearable biosignal streams.",
       "Designed an AWS pipeline (EC2 + S3) that automates preprocessing and model training, turning a manual research workflow into a repeatable one.",
     ],
     skills: ["python", "pytorch", "aws"],
@@ -73,7 +74,7 @@ export const experience: Experience[] = [
       { n: 20, display: "20%", label: "faster incident response" },
       { n: null, display: "millions", label: "of KPI events daily" },
     ],
-    skills: ["python", "sql", "javascript"],
+    skills: ["python", "sql", "javascript", "grafana"],
   },
   {
     id: "uf-dsai",
@@ -93,6 +94,6 @@ export const experience: Experience[] = [
       { n: 15, display: "15%", label: "lower RMSE vs. baseline" },
       { n: 30, display: "30%", label: "faster preprocess + train" },
     ],
-    skills: ["python", "xarray", "pytorch", "numpy", "pandas"],
+    skills: ["python", "xarray", "pytorch", "numpy", "pandas", "tensorflow"],
   },
 ];

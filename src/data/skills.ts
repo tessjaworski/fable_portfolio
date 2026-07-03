@@ -19,7 +19,8 @@ export type SkillId =
   | "xarray"
   | "git"
   | "aws"
-  | "sqlite";
+  | "sqlite"
+  | "grafana";
 
 export interface Skill {
   id: SkillId;
@@ -61,6 +62,8 @@ export const skillGroups: SkillGroup[] = [
       { id: "git", label: "Git" },
       { id: "aws", label: "AWS" },
       { id: "sqlite", label: "SQLite" },
+      { id: "airflow", label: "Apache Airflow" },
+      { id: "grafana", label: "Grafana" },
     ],
   },
 ];

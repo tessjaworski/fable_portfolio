@@ -31,7 +31,7 @@ const words = site.name.split(" ").map((word) =>
     >
       {
         words.map((word) => (
-          <span class="text-sunset inline-flex whitespace-nowrap" aria-hidden="true">
+          <span class="text-sunset inline-block whitespace-nowrap" aria-hidden="true">
             {word.map(({ char, i }) => (
               <span class="letter inline-block" style={`--i: ${i}`}>
                 {char}

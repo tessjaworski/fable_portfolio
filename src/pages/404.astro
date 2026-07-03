@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="404 — Tess Jaworski">
+  <main
+    id="main"
+    class="min-h-svh flex flex-col items-center justify-center px-6 py-24"
+  >
+    <div class="w-full max-w-lg text-center">
+      <p class="kicker">404 — signal lost</p>
+      <h1 class="mt-6 font-display text-5xl md:text-6xl font-semibold text-ink">
+        Nothing here.
+      </h1>
+
+      <svg
+        viewBox="0 0 600 60"
+        class="mt-8 w-full max-w-lg h-auto"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <!-- Flatline background -->
+        <line
+          x1="0"
+          y1="30"
+          x2="600"
+          y2="30"
+          stroke="var(--line)"
+          stroke-width="2"
+        />
+
+        <!-- ECG blip in the middle -->
+        <g stroke="var(--accent)" stroke-width="2" fill="none">
+          <!-- Down slope -->
+          <line x1="280" y1="30" x2="290" y2="45" />
+          <!-- Up slope -->
+          <line x1="290" y1="45" x2="310" y2="15" />
+          <!-- Down slope -->
+          <line x1="310" y1="15" x2="320" y2="30" />
+        </g>
+      </svg>
+
+      <p class="mt-8">
+        <a
+          href="/"
+          class="link-slide font-mono text-sm text-accent-ink hover:text-accent-ink"
+        >
+          ← back to the signal
+        </a>
+      </p>
+    </div>
+  </main>
+</Layout>

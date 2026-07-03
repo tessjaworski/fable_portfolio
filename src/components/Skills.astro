@@ -16,6 +16,7 @@ import { skillGroups } from "../data/skills";
         <p class="font-mono text-xs text-ink-muted">
           Hover or tap a skill to see where I've used it.
         </p>
+        <p id="filter-status" class="sr-only" aria-live="polite"></p>
 
         <div class="mt-8 space-y-8">
           {
@@ -64,4 +65,21 @@ import { skillGroups } from "../data/skills";
     border-color: var(--accent);
     color: white;
   }
+
+  /* Cross-highlighting cues on Experience/Projects cards, driven by filter.ts */
+  :global([data-filterable]) {
+    transition: opacity 200ms ease, box-shadow 200ms ease;
+  }
+
+  :global(.filter-hit) {
+    box-shadow: inset 3px 0 0 0 var(--accent);
+  }
+
+  :global(.filter-miss) {
+    opacity: 0.35;
+  }
 </style>
+
+<script>
+  import "../scripts/filter.ts";
+</script>

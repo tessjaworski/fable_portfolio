@@ -1,0 +1,71 @@
+---
+import { site } from "../data/site";
+
+const links = [
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
+  { href: "#education", label: "Education" },
+  { href: "#contact", label: "Contact" },
+];
+---
+
+<nav class="sticky top-0 z-40 h-12 border-b border-line bg-paper/80 backdrop-blur">
+  <div class="mx-auto flex h-full max-w-6xl items-center justify-between px-6">
+    <a href="#top" class="font-display font-semibold text-ink">
+      {site.name}
+    </a>
+
+    <div class="hidden items-center gap-6 md:flex">
+      {
+        links.map((link) => (
+          <a
+            href={link.href}
+            data-nav-link
+            data-target={link.href.slice(1)}
+            class="font-mono text-xs tracking-wide text-ink-muted transition-colors hover:text-accent-ink"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <a
+      href={site.resumeHref}
+      class="rounded-sm bg-accent px-3 py-1.5 font-mono text-xs text-white transition-opacity hover:opacity-90"
+    >
+      Resume
+    </a>
+  </div>
+</nav>
+
+<script>
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]");
+  const sectionIds = ["experience", "projects", "skills", "education", "contact"];
+  const sections = sectionIds
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => el !== null);
+
+  function setActive(id: string) {
+    links.forEach((link) => {
+      const active = link.dataset.target === id;
+      link.classList.toggle("text-accent-ink", active);
+      link.classList.toggle("text-ink-muted", !active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActive(visible.target.id);
+    },
+    { rootMargin: "-40% 0px -50% 0px", threshold: [0, 0.25, 0.5, 0.75, 1] }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+</script>

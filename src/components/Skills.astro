@@ -1,0 +1,67 @@
+---
+import { skillGroups } from "../data/skills";
+---
+
+<section id="skills" aria-labelledby="skills-heading" class="border-t border-line px-6 py-24 md:py-32">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-8 md:grid-cols-[220px_1fr] md:gap-16">
+      <div class="md:sticky md:top-24 md:self-start">
+        <p class="kicker">03 — Skills</p>
+        <h2 id="skills-heading" class="mt-3 font-display text-3xl font-semibold md:text-4xl">
+          Skills
+        </h2>
+      </div>
+
+      <div>
+        <p class="font-mono text-xs text-ink-muted">
+          Hover or tap a skill to see where I've used it.
+        </p>
+
+        <div class="mt-8 space-y-8">
+          {
+            skillGroups.map((group) => (
+              <div>
+                <p class="mb-3 font-mono text-xs tracking-wide text-ink-muted uppercase">
+                  {group.label}
+                </p>
+                <div class="flex flex-wrap gap-2.5">
+                  {group.skills.map((s) => (
+                    <button type="button" class="skill-chip" data-skill={s.id} aria-pressed="false">
+                      {s.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .skill-chip {
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    padding: 0.375rem 0.9rem;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    color: var(--ink);
+    transition:
+      background-color 150ms ease,
+      color 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .skill-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .skill-chip[aria-pressed="true"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+  }
+</style>

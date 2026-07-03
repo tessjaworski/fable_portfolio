@@ -1,0 +1,109 @@
+---
+import { site } from "../data/site";
+
+const secondaryLinks = [
+  { label: "GitHub", href: site.github, external: true },
+  { label: "LinkedIn", href: site.linkedin, external: true },
+  { label: "Email", href: `mailto:${site.email}`, external: false },
+];
+
+const signalPoints =
+  "0,80 50,80 60,88 68,60 74,20 80,60 86,130 92,95 100,80 120,80 138,68 152,80 " +
+  "200,80 250,80 260,88 268,60 274,20 280,60 286,130 292,95 300,80 320,80 338,68 352,80 " +
+  "400,80 450,80 460,88 468,60 474,20 480,60 486,130 492,95 500,80 520,80 538,68 552,80 " +
+  "600,80 650,80 660,88 668,60 674,20 680,60 686,130 692,95 700,80 720,80 738,68 752,80 " +
+  "800,80 850,80 860,88 868,60 874,20 880,60 886,130 892,95 900,80 920,80 938,68 952,80 " +
+  "1000,80 1050,80 1060,88 1068,60 1074,20 1080,60 1086,130 1092,95 1100,80 1120,80 1138,68 1152,80 1200,80";
+---
+
+<section id="top" class="flex min-h-[88svh] flex-col px-6 pt-32 pb-0">
+  <div class="mx-auto flex w-full max-w-6xl flex-1 flex-col">
+    <p class="kicker">{site.kicker}</p>
+
+    <h1
+      class="mt-5 max-w-4xl font-display text-[clamp(3rem,8vw,5.5rem)] leading-[1.02] font-semibold tracking-tight text-ink"
+    >
+      {site.name}
+    </h1>
+
+    <p class="mt-6 max-w-2xl text-xl text-ink-muted md:text-2xl">
+      {site.tagline}
+    </p>
+
+    <div class="mt-6 flex items-center gap-2.5">
+      <span class="live-dot h-2 w-2 rounded-full bg-accent"></span>
+      <span class="font-mono text-sm text-ink-muted">{site.current}</span>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <a
+        href={site.resumeHref}
+        class="rounded-sm bg-accent px-5 py-2.5 font-mono text-sm text-white transition-opacity hover:opacity-90"
+      >
+        Resume
+      </a>
+
+      {
+        secondaryLinks.map((link) => (
+          <a
+            href={link.href}
+            class="link-slide font-mono text-sm text-ink-muted hover:text-accent-ink"
+            {...(link.external ? { target: "_blank", rel: "noopener" } : {})}
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </div>
+
+    <div class="mt-auto pt-16">
+      <p class="font-mono text-[0.7rem] text-ink-muted" aria-hidden="true">
+        <span id="signal-readout">— bpm</span> · live signal
+      </p>
+
+      <div class="mt-2 h-40 w-full">
+        <canvas id="signal-canvas" class="hidden h-full w-full" aria-hidden="true"></canvas>
+        <svg
+          id="signal-fallback"
+          aria-hidden="true"
+          class="h-full w-full"
+          viewBox="0 0 1200 160"
+          preserveAspectRatio="none"
+        >
+          <polyline
+            points={signalPoints}
+            fill="none"
+            stroke="var(--accent)"
+            stroke-width="2"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          ></polyline>
+        </svg>
+      </div>
+
+      <div class="border-b border-line"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import "../scripts/signal.ts";
+</script>
+
+<style>
+  .live-dot {
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.4;
+      transform: scale(0.75);
+    }
+  }
+</style>

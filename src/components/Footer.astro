@@ -1,0 +1,90 @@
+---
+import { site } from "../data/site";
+---
+
+<footer id="contact" aria-labelledby="contact-heading" class="border-t border-line px-6 py-24">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid gap-8 md:grid-cols-[220px_1fr] md:gap-16">
+      <div class="md:sticky md:top-24 md:self-start">
+        <p class="kicker">05 — Contact</p>
+      </div>
+
+      <div>
+        <h2 id="contact-heading" class="font-display text-3xl font-semibold md:text-4xl">
+          Let's talk.
+        </h2>
+        <p class="mt-4 max-w-xl text-ink-muted">{site.availability}</p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a
+            href={`mailto:${site.email}`}
+            class="link-slide font-mono text-sm text-ink hover:text-accent-ink"
+          >
+            {site.email}
+          </a>
+          <button
+            type="button"
+            id="copy-email"
+            data-email={site.email}
+            class="rounded border border-line px-2 py-1 font-mono text-xs text-ink-muted hover:text-accent-ink"
+          >
+            copy
+          </button>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-x-6 gap-y-2">
+          <a
+            href={site.github}
+            target="_blank"
+            rel="noopener"
+            class="link-slide font-mono text-sm text-ink-muted hover:text-accent-ink"
+          >
+            GitHub
+          </a>
+          <a
+            href={site.linkedin}
+            target="_blank"
+            rel="noopener"
+            class="link-slide font-mono text-sm text-ink-muted hover:text-accent-ink"
+          >
+            LinkedIn
+          </a>
+          <a
+            href={site.resumeHref}
+            class="link-slide font-mono text-sm text-ink-muted hover:text-accent-ink"
+          >
+            Resume
+          </a>
+        </div>
+
+        <div class="mt-16 border-t border-line pt-6">
+          <p class="font-mono text-xs text-ink-muted">
+            © 2026 {site.name} · built with Astro
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const button = document.getElementById("copy-email");
+
+  button?.addEventListener("click", async () => {
+    const email = button.dataset.email;
+    if (!email) return;
+
+    const originalText = button.textContent;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      button.textContent = "copied ✓";
+    } catch {
+      // Clipboard API unavailable — leave the mailto link as the fallback.
+    } finally {
+      setTimeout(() => {
+        button.textContent = originalText;
+      }, 1500);
+    }
+  });
+</script>
